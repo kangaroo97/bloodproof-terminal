@@ -1,0 +1,10 @@
+const test=require("node:test"),assert=require("node:assert");
+const L=require("../src/logic.js");
+const A="SNKYX2Lf3g146FMDXri48Cqi9cWi3SStbno74Ndpump";
+test("address validation",()=>{assert.equal(L.isAddress(A),true);assert.equal(L.isAddress("nope!"),false);assert.equal(L.isAddress(""),false);});
+test("clean verdict",()=>{const v=L.verdict({spoofs:{totalMaskedTrades:0,caughtSpoofing:false,spoofs:[]},ancestry:{hops:0,fundedChildren:[]},proof:{exists:true,anchorSlot:1},signatures:[{err:null}]});assert.equal(v.level,"CLEAR");assert.equal(v.score,0);});
+test("spoof verdict stops",()=>{const v=L.verdict({spoofs:{totalMaskedTrades:20,caughtSpoofing:true,spoofs:[{}]},proof:{exists:true,anchorSlot:1}});assert.equal(v.level,"STOP");assert.ok(v.score>=50);});
+test("bundle signals raise caution",()=>{const v=L.verdict({ancestry:{hops:4,fundedChildren:[1,2,3,4,5,6]},proof:{exists:true,anchorSlot:2}});assert.ok(v.score>=25);});
+test("missing proof penalised",()=>{const v=L.verdict({proof:{exists:false}});assert.ok(v.score>=20);});
+test("receipt has five lines and methods",()=>{const r=L.makeReceipt(A,{proof:{exists:true,anchorSlot:9,accountHash:"abc"},spoofs:{totalMaskedTrades:0},ancestry:{},signatures:[]},123,"2027-01-01T00:00:00Z");assert.equal(r.lines.length,5);assert.ok(r.methods.includes("blood_getProof"));assert.equal(r.proof.anchorSlot,9);});
+test("short truncates",()=>{assert.equal(L.short(A,4),"SNKY…pump");});

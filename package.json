@@ -1,0 +1,1 @@
+{"description":"Second Look for Solana, proof, terminal-spoof and funding-ancestry checks on Blood Client's no-RPC node","license":"MIT","name":"bloodproof-terminal","scripts":{"live":"node scripts/live-check.mjs","serve":"python3 -m http.server 8080","test":"node --test"},"version":"1.0.0"}

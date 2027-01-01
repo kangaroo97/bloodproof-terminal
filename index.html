@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BloodProof Terminal — Second Look for Solana</title>
+<style>
+:root{--bg:#0b0d10;--card:#14181d;--line:#262d36;--txt:#e8edf2;--mut:#93a1b0;--red:#ff4d5e;--grn:#2ee6a8;--amb:#ffb02e;--blu:#4da3ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:24px 16px 64px}h1{font-size:clamp(30px,6vw,54px);line-height:1.05;margin:8px 0}
+.sub{color:var(--mut);max-width:720px}.live{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:14px}.pill b{color:var(--grn)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}input{flex:1;min-width:260px;background:#0e1116;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:13px;font-size:15px}
+button{background:var(--red);color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}button:disabled{opacity:.5}
+.presets button{padding:8px 12px;font-size:13px}
+#verdict{font-size:clamp(34px,7vw,64px);font-weight:900;letter-spacing:-.02em}
+.CLEAR{color:var(--grn)}.WATCH{color:var(--blu)}.CAUTION{color:var(--amb)}.STOP{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.k{color:var(--mut);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.v{font-size:20px;font-weight:700;word-break:break-all}ol{font-size:18px}ol li{margin:6px 0}
+a{color:var(--blu)}code{background:#0e1116;padding:2px 6px;border-radius:6px;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-top:1px solid var(--line);padding:8px;text-align:left;word-break:break-all}
+.small{color:var(--mut);font-size:14px}.err{color:var(--red)}
+</style></head><body><div class="wrap">
+<div class="k">Blood Client Hackathon · read-only · no wallet · no signing</div>
+<h1>A trade can lie about where it came from.<br>BloodProof checks.</h1>
+<p class="sub">Paste any Solana mint or wallet. BloodProof asks Blood Client's own node — not a normal RPC — for a cryptographic account proof, terminal-spoof marks, and funding ancestry, then gives one verdict with receipts you can re-run.</p>
+<div class="live"><span class="pill">● Live slot <b id="slot">…</b></span><span class="pill">Nodes <b id="nodes">…</b></span><span class="pill">Verified records <b id="verified">…</b></span><span class="pill">Blood latency <b id="lat">…</b></span><span class="pill">Public RPC latency <b id="plat">…</b></span></div>
+
+<div class="card"><div class="row"><input id="addr" value="SNKYX2Lf3g146FMDXri48Cqi9cWi3SStbno74Ndpump" aria-label="Solana address"><button id="go">Second Look</button></div>
+<div class="row presets" style="margin-top:10px">
+<button class="ghost" data-a="SNKYX2Lf3g146FMDXri48Cqi9cWi3SStbno74Ndpump">$BLOOD mint</button>
+<button class="ghost" data-a="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC mint</button>
+<button class="ghost" data-a="So11111111111111111111111111111111111111112">Wrapped SOL</button>
+</div><p id="msg" class="small"></p></div>
+
+<div class="card" id="result" hidden>
+<div class="k">Verdict</div><div id="verdict"></div><ol id="lines"></ol>
+<div class="grid">
+<div><div class="k">Masked trades</div><div class="v" id="masked"></div></div>
+<div><div class="k">Spoofing caught</div><div class="v" id="caught"></div></div>
+<div><div class="k">Proof anchor slot</div><div class="v" id="anchor"></div></div>
+<div><div class="k">Funding hops / children</div><div class="v" id="fund"></div></div>
+</div>
+<p class="small">Account hash <code id="ahash"></code><br>Data SHA-256 <code id="dhash"></code><br>Anchor block <code id="ablock"></code></p>
+<h3>Latest transactions</h3><table><thead><tr><th>Signature</th><th>Slot</th><th>Result</th></tr></thead><tbody id="sigs"></tbody></table>
+<div class="row" style="margin-top:14px"><button class="ghost" id="copy">Copy receipt JSON</button><button class="ghost" id="dl">Download receipt</button></div>
+</div>
+
+<div class="card"><h3>Receipts from this browser</h3><div id="receipts" class="small">No checks yet. Every check you run is saved here as a receipt.</div></div>
+<div class="card"><h3>Why no-RPC matters</h3><p class="sub">A normal RPC asks you to trust its answer. Blood reads blocks from Solana's network itself and returns proof material — account hash, data hash, anchor block — so the answer can be checked, not just believed. Terminal-spoof and funding-ancestry data exist only because Blood watches the raw feed. That is the whole point of this terminal.</p>
+<p class="small">Methods: <code>blood_getLive</code> <code>blood_getProof</code> <code>blood_getTerminalSpoofs</code> <code>blood_getFundingAncestry</code> <code>getSignaturesForAddress</code> · Source: node.bloodclient.app/state/rpc · Read-only, nothing is signed or sent.</p></div>
+</div>
+<script src="src/logic.js"></script><script>
+const L=BloodProofLogic,RPC="https://node.bloodclient.app/state/rpc",PUB="https://api.mainnet-beta.solana.com";
+let lastReceipt=null;
+async function rpc(url,method,params=[]){const t=performance.now();const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});const j=await r.json();const ms=Math.round(performance.now()-t);if(j.error)throw new Error(method+": "+(j.error.message||j.error.code));return{result:j.result,ms};}
+async function live(){try{const{result,ms}=await rpc(RPC,"blood_getLive");slot.textContent=result.slot.toLocaleString();nodes.textContent=(result.live?.nodes||"—").toLocaleString();verified.textContent=(result.live?.verified||0).toLocaleString();lat.textContent=ms+" ms";}catch(e){slot.textContent="offline";}
+ try{const{ms}=await rpc(PUB,"getSlot");plat.textContent=ms+" ms";}catch(e){plat.textContent="n/a";}}
+function renderReceipts(){const all=JSON.parse(localStorage.getItem("bloodproof")||"[]");receipts.innerHTML=all.length?all.slice().reverse().map(r=>`<p><b class="${r.verdict.level}">${r.verdict.level} ${r.verdict.score}/100</b> · <code>${L.short(r.address,8)}</code> · ${r.at} · anchor ${r.proof?.anchorSlot??"—"}</p>`).join(""):"No checks yet.";}
+async function check(){
+ const address=addr.value.trim();msg.className="small";
+ if(!L.isAddress(address)){msg.className="err";msg.textContent="That is not a valid Solana address (32–44 base58 characters).";return;}
+ go.disabled=true;msg.textContent="Asking Blood's node for proof, spoofs, ancestry…";
+ try{
+  const t=performance.now();
+  const [proof,spoofs,ancestry,sigs]=await Promise.all([
+   rpc(RPC,"blood_getProof",[address]).then(x=>x.result).catch(e=>({exists:false,error:e.message})),
+   rpc(RPC,"blood_getTerminalSpoofs",[address]).then(x=>x.result),
+   rpc(RPC,"blood_getFundingAncestry",[address]).then(x=>x.result),
+   rpc(RPC,"getSignaturesForAddress",[address,{limit:8}]).then(x=>x.result).catch(()=>[])
+  ]);
+  const ms=Math.round(performance.now()-t);
+  lastReceipt=L.makeReceipt(address,{proof,spoofs,ancestry,signatures:sigs},ms);
+  const v=lastReceipt.verdict;
+  verdict.textContent=v.level+" · "+v.score+"/100";verdict.className=v.level;
+  lines.innerHTML=lastReceipt.lines.map(x=>"<li>"+x+"</li>").join("");
+  masked.textContent=spoofs.totalMaskedTrades??0;caught.textContent=spoofs.caughtSpoofing?"YES":"No";
+  anchor.textContent=proof.anchorSlot?.toLocaleString()??"—";
+  fund.textContent=(ancestry.hops||0)+" / "+(ancestry.fundedChildren?.length||0);
+  ahash.textContent=proof.accountHash||"—";dhash.textContent=proof.dataSha256||"—";ablock.textContent=proof.anchorBlockId||"—";
+  sigsEl=document.getElementById("sigs");sigsEl.innerHTML=sigs.map(s=>`<tr><td><a target="_blank" rel="noopener" href="https://solscan.io/tx/${s.signature}">${L.short(s.signature,10)}</a></td><td>${s.slot.toLocaleString()}</td><td>${s.err?"failed":"ok"}</td></tr>`).join("")||"<tr><td colspan=3>No recent transactions returned.</td></tr>";
+  result.hidden=false;msg.textContent="Checked in "+ms+" ms via Blood Client. Receipt saved below.";
+  const all=JSON.parse(localStorage.getItem("bloodproof")||"[]");all.push(lastReceipt);localStorage.setItem("bloodproof",JSON.stringify(all.slice(-50)));renderReceipts();
+ }catch(e){msg.className="err";msg.textContent="Blood node error: "+e.message;}
+ go.disabled=false;
+}
+go.onclick=check;addr.onkeydown=e=>{if(e.key==="Enter")check();};
+document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{addr.value=b.dataset.a;check();});
+copy.onclick=()=>navigator.clipboard.writeText(JSON.stringify(lastReceipt,null,2));
+dl.onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(lastReceipt,null,2)],{type:"application/json"}));a.download=lastReceipt.id+".json";a.click();};
+live();setInterval(live,15000);renderReceipts();check();
+</script></body></html>
