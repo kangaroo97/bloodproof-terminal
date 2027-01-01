@@ -1,0 +1,329 @@
+{
+  "generatedAt": "2027-01-01T07:29:48.515Z",
+  "source": "https://node.bloodclient.app/state/rpc",
+  "live": {
+    "slot": 488510329,
+    "nodes": 4017,
+    "ms": 848
+  },
+  "checks": [
+    {
+      "name": "BLOOD mint",
+      "address": "SNKYX2Lf3g146FMDXri48Cqi9cWi3SStbno74Ndpump",
+      "timingsMs": {
+        "blood_getProof": 152,
+        "blood_getTerminalSpoofs": 147,
+        "blood_getFundingAncestry": 774,
+        "getSignaturesForAddress": 156
+      },
+      "verdict": {
+        "score": 10,
+        "level": "WATCH",
+        "reasons": [
+          "Account proof anchored at slot 488510330.",
+          "All 8 latest transactions failed."
+        ]
+      },
+      "lines": [
+        "We checked SNKYX2Lf…74Ndpump on Blood Client, no normal RPC in the middle.",
+        "Verdict: WATCH (10/100). Account proof anchored at slot 488510330.",
+        "Masked trades: 0. Spoofing caught: no.",
+        "Proof anchor slot 488510330, account hash F9rH28rU…yE1dqNiX.",
+        "Every number below is a receipt you can re-run yourself."
+      ],
+      "proof": {
+        "exists": true,
+        "anchorSlot": 488510330,
+        "accountSlot": 488510200,
+        "accountHash": "F9rH28rUXcRwgDQJSNz2Wyj2A4gMtGirZpEtyE1dqNiX",
+        "dataSha256": "HsUZGBri1iExDxPu1zwC67ftV7aJuiUQh444KifeWwKF",
+        "anchorBlockId": "EhLRV3rsu6uqFVFkVumx9bskhEkmfdh14uSdhbWCYXFp"
+      },
+      "signatures": [
+        {
+          "signature": "3EbQNE1MDPGUWaErVXf1xd1WUdbaGs84nGVkRt83DarzTJhQXC3AW8F9xGqXzMKK3J6PEjyi3KUZ8RFEL5RjDooW",
+          "slot": 488510091,
+          "err": {
+            "InstructionError": [
+              0,
+              {
+                "Custom": 74
+              }
+            ]
+          },
+          "blockTime": 1798788537
+        },
+        {
+          "signature": "4facCxaHdjFkiqGNMQsLUfJf9T1ykmAUyBuZ3hnyjBo8uR7eHNARCG7WfySsHwNzsMp6jYLmy2GxCqHAkywQ5unv",
+          "slot": 488510087,
+          "err": {
+            "InstructionError": [
+              0,
+              {
+                "Custom": 74
+              }
+            ]
+          },
+          "blockTime": 1798788536
+        },
+        {
+          "signature": "2CgFnhhqfteafBUfdQytPRfUQZwuFsUKVc5YWkXRrjh1ecKJ7uqwy7tmbC6zmWvxWRvNMbFrUL5miti19oWKZ5Wj",
+          "slot": 488510084,
+          "err": {
+            "InstructionError": [
+              0,
+              {
+                "Custom": 74
+              }
+            ]
+          },
+          "blockTime": 1798788536
+        },
+        {
+          "signature": "3n2LHeeZTAMh9VcrFcnwGc7B9QHq82hnXNWR29puMT167efGYoQKSozJqmhyrFggW3h7YCDjvFU7mGzazfH2Ez9V",
+          "slot": 488510081,
+          "err": {
+            "InstructionError": [
+              0,
+              {
+                "Custom": 74
+              }
+            ]
+          },
+          "blockTime": 1798788535
+        },
+        {
+          "signature": "3iJzdVV3ZZ4Vu7giVjDVKTbTL28G6tf66uvJkrsnRvvgJeG93YfVnaB38Se4L5tyJMcCn5sEb1UFbydAYN3KrHu",
+          "slot": 488510075,
+          "err": {
+            "InstructionError": [
+              0,
+              {
+                "Custom": 74
+              }
+            ]
+          },
+          "blockTime": 1798788533
+        },
+        {
+          "signature": "3dzrvLe8zaKWfJD2gXAuz35YpFNz2bdFpJaJxeA1LdTsLw1GBYmkEYnbdZhefmR2QfKZXqtKJEPioA1mxZQ4wBrD",
+          "slot": 488510072,
+          "err": {
+            "InstructionError": [
+              0,
+              {
+                "Custom": 74
+              }
+            ]
+          },
+          "blockTime": 1798788533
+        },
+        {
+          "signature": "4Kye97Rmegqyts8BdSNyoZPFoBWuy5uqHwvvCNCjBx6Yj79CWWtNhwsFrVnksQNcReaVzGToUFFjhMzDsDvS9QX9",
+          "slot": 488510061,
+          "err": {
+            "InstructionError": [
+              0,
+              {
+                "Custom": 74
+              }
+            ]
+          },
+          "blockTime": 1798788530
+        },
+        {
+          "signature": "2Ssh6NREuTS97W41yKycddckKUtiUw113sqN2A6Ktx5gmrMs4RbFpXPJbBriL7RT7VFPpiMn3i1ngScmUUWYNerh",
+          "slot": 488510058,
+          "err": {
+            "InstructionError": [
+              0,
+              {
+                "Custom": 74
+              }
+            ]
+          },
+          "blockTime": 1798788530
+        }
+      ]
+    },
+    {
+      "name": "USDC mint",
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "timingsMs": {
+        "blood_getProof": 160,
+        "blood_getTerminalSpoofs": 144,
+        "blood_getFundingAncestry": 157,
+        "getSignaturesForAddress": 149
+      },
+      "verdict": {
+        "score": 0,
+        "level": "CLEAR",
+        "reasons": [
+          "Account proof anchored at slot 488510200."
+        ]
+      },
+      "lines": [
+        "We checked EPjFWdd5…ZwyTDt1v on Blood Client, no normal RPC in the middle.",
+        "Verdict: CLEAR (0/100). Account proof anchored at slot 488510200.",
+        "Masked trades: 0. Spoofing caught: no.",
+        "Proof anchor slot 488510200, account hash BoE743eX…9TV1XzLv.",
+        "Every number below is a receipt you can re-run yourself."
+      ],
+      "proof": {
+        "exists": true,
+        "anchorSlot": 488510200,
+        "accountSlot": 488510200,
+        "accountHash": "BoE743eXfghy1P6e2HMM6kWkMZhrxtWFxYEt9TV1XzLv",
+        "dataSha256": "ERaXHRq2nLBVRWuAa3dYfotTtt1XFv2mf5RJwXFGhwTf",
+        "anchorBlockId": "Ct5q559ufLKFCpsCEqHKTd4Tt4ZRumPbrCtWZ8aNUQEf"
+      },
+      "signatures": [
+        {
+          "signature": "5bFHUsP3HuPiwt7Ni32nNtRP512boxZWp3hA36quTjpCcCdoaRuVGR7hKYaQd6UZhUErTsDmyWWK82VJybscn7Aj",
+          "slot": 488510096,
+          "err": null,
+          "blockTime": 1798788538
+        },
+        {
+          "signature": "2jrM3YP311UMBmp58BCutcNdEB8nvRUjPaUXiD49qnaxFpFGDokyK3p5jXBty4R8jirJmz2eum7JLrHQzxDwYwGN",
+          "slot": 488510096,
+          "err": null,
+          "blockTime": 1798788538
+        },
+        {
+          "signature": "67Er3LPEAJhc6pJm4dToMdn5RNYGSsJh7mw6Wj5rYbZi5gGVVfrEptgccwUPaMvBDp5uBmcZWPrbRwrx8Ex89kd8",
+          "slot": 488510096,
+          "err": null,
+          "blockTime": 1798788538
+        },
+        {
+          "signature": "3CHh6fqwRWSzSbbX1oWY9Nc97f9vjsQ1BB1oFpQ3w3kkf9oNQmKDjZi39VnVgf7LhaVSNYCvjbsk7v8yDSZA8dEU",
+          "slot": 488510096,
+          "err": null,
+          "blockTime": 1798788538
+        },
+        {
+          "signature": "4RrFnCfT3ZzcSvE16rxG8cg99RpJaDy2aV8TYYyqyq3tqTDfJQEDbfAQ5hCwNU6tLURgkFRYJf1K9y2rAXZnz9F2",
+          "slot": 488510096,
+          "err": null,
+          "blockTime": 1798788538
+        },
+        {
+          "signature": "4fXYaztLpYDdz5E9kSnUCYKRYbsNgz2wSgThMVf35nB9s3utvP3xJS1hvAd1qHb5e3TCJk6nZQkLtQpZuz2w9vPY",
+          "slot": 488510096,
+          "err": null,
+          "blockTime": 1798788538
+        },
+        {
+          "signature": "5nTs6uer2UtyBEJsXxYWtp4epbxrkxUgiLWsjzjvwwdJKHYixdnrZ77UKThh4JmnyrzTn6mZDRGiPsRTgrPAQMMF",
+          "slot": 488510096,
+          "err": null,
+          "blockTime": 1798788538
+        },
+        {
+          "signature": "4gswnmH7EWWMNwoPr3MTGG4kqZLmdWRJe8MJKYL3siaBtehGGJqEnWxyiZd6j5Kc6sezoCiWVbW9ozdkH3cXf6hP",
+          "slot": 488510096,
+          "err": null,
+          "blockTime": 1798788538
+        }
+      ]
+    },
+    {
+      "name": "Wrapped SOL",
+      "address": "So11111111111111111111111111111111111111112",
+      "timingsMs": {
+        "blood_getProof": 152,
+        "blood_getTerminalSpoofs": 145,
+        "blood_getFundingAncestry": 152,
+        "getSignaturesForAddress": 150
+      },
+      "verdict": {
+        "score": 0,
+        "level": "CLEAR",
+        "reasons": [
+          "Account proof anchored at slot 488510200.",
+          "2 of 8 latest transactions failed."
+        ]
+      },
+      "lines": [
+        "We checked So111111…11111112 on Blood Client, no normal RPC in the middle.",
+        "Verdict: CLEAR (0/100). Account proof anchored at slot 488510200.",
+        "Masked trades: 0. Spoofing caught: no.",
+        "Proof anchor slot 488510200, account hash 8KvqCvyp…VaggRRot.",
+        "Every number below is a receipt you can re-run yourself."
+      ],
+      "proof": {
+        "exists": true,
+        "anchorSlot": 488510200,
+        "accountSlot": 488510200,
+        "accountHash": "8KvqCvypgGKdvhSHqqnZA1qJ2jaFDuxy3W3YVaggRRot",
+        "dataSha256": "Cuq4RFDZrNwVG9g2yoPzpTAvK7S6aLBWyr2sADSiDK9C",
+        "anchorBlockId": "Ct5q559ufLKFCpsCEqHKTd4Tt4ZRumPbrCtWZ8aNUQEf"
+      },
+      "signatures": [
+        {
+          "signature": "2UDPY71qseENmuxY4xV7g32qVz37eWnyLPNT6upUC4Xo6NraknzaCZq98bLRr7XPdeuTveTd9P65op9Jib4hZU4k",
+          "slot": 488510096,
+          "err": {
+            "InstructionError": [
+              7,
+              {
+                "Custom": 6040
+              }
+            ]
+          },
+          "blockTime": 1798788538
+        },
+        {
+          "signature": "2HjE6AFzs59a4QHMiA4ewdZwE9qjqiKojLZfSrfQDzwYhTCes8LzsYrchPCmZHzYmzv3CCQYE5GsqHViWiScDZU1",
+          "slot": 488510096,
+          "err": {
+            "InstructionError": [
+              0,
+              {
+                "Custom": 74
+              }
+            ]
+          },
+          "blockTime": 1798788538
+        },
+        {
+          "signature": "3B9RPEkBT2EtUYZYXwnqA3dnPgCL87Wnx2aDXnj3MYymxJ2imARwLJ8XV7uZ4q561LgxAodsSsCNDZt1z4GGzrHA",
+          "slot": 488510096,
+          "err": null,
+          "blockTime": 1798788538
+        },
+        {
+          "signature": "4p8KxAvPNsuFcVeDux4vuS4uSsAZ9BpLdi1RGcK5hDmNBcUp3qLKYwNDqLEbNiwZJ4g7M18BvhfDS4Nx2i6rTxKq",
+          "slot": 488510096,
+          "err": null,
+          "blockTime": 1798788538
+        },
+        {
+          "signature": "62SX1ncaSzZRMjk6kotFN69sVJid4iBDYrHDY9oUw9jY25Ugs1aDx3zKZma8X1oY2g5qeevD3iCaJkshDqswuu5A",
+          "slot": 488510096,
+          "err": null,
+          "blockTime": 1798788538
+        },
+        {
+          "signature": "CYBrD5MpKJKMviGkX2ZMz5D8pL6PDBie3mgkNdc8QsbSQhVaZrfvHWW5T8wxV9NCb9j1Nf9dnTL6dattT2f3RL9",
+          "slot": 488510096,
+          "err": null,
+          "blockTime": 1798788538
+        },
+        {
+          "signature": "JC23R13wsTUeJNQ9j135Jg7cyXq1EeBJE2cfe81bD8ixYCHmybSpC934gjQgQyqX9yEQnML1mXWgZTBsh3rEmoN",
+          "slot": 488510096,
+          "err": null,
+          "blockTime": 1798788538
+        },
+        {
+          "signature": "2WfJHGEc3iTSWCULTxBrjitxQBSAFcFnjTRosRPQ1dAw3xNfSU7QRQo3r1KzfzA7dxNYCvp4TL4D6HuFr8mowcYD",
+          "slot": 488510096,
+          "err": null,
+          "blockTime": 1798788538
+        }
+      ]
+    }
+  ]
+}

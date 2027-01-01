@@ -1,4 +1,4 @@
-# BloodProof Terminal — submission draft (NOT submitted, needs Mr. Rush approval)
+# BloodProof Terminal — submission draft (NOT submitted, final submit needs Mr. Rush approval)
 
 **One line:** A trade can lie about where it came from. BloodProof checks, using Blood Client's own proof, terminal-spoof, and funding-ancestry data that no normal RPC has.
 
@@ -10,8 +10,9 @@
 
 **Open source:** MIT, zero dependencies, `node --test` unit tests, `node scripts/live-check.mjs` live verification.
 
-**Demo:** index.html (static, runs anywhere) + live-check script output.
-**Repo:** pending Mr. Rush approval to publish.
-**Video:** pending, script = open page, $BLOOD auto-check, paste USDC, show receipt download, 60–90s.
+**Demo:** https://kangaroo97.github.io/bloodproof-terminal/
+**Repo:** https://github.com/kangaroo97/bloodproof-terminal
+**Evidence:** EVIDENCE.json, fresh 2027-01-01, 3 addresses, re-runnable via `node scripts/evidence.mjs`.
+**Video:** demo.mp4 in repo, 75s, real live checks.
 
 **Open questions before submitting:** submission form link, payout rail/currency, Indonesia eligibility confirmation.

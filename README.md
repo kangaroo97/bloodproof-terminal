@@ -14,6 +14,12 @@ Paste any Solana mint or wallet. BloodProof asks Blood Client's own node — not
 ## Why no-RPC matters
 A normal RPC asks you to trust its answer. Blood reads blocks from Solana's network itself and returns proof material, so the answer can be checked, not just believed. Terminal-spoof and funding-ancestry data exist only because Blood watches the raw feed. This terminal is built on exactly that difference: `blood_getLive`, `blood_getProof`, `blood_getTerminalSpoofs`, `blood_getFundingAncestry` are the core, not an add-on.
 
+## Live demo
+https://kangaroo97.github.io/bloodproof-terminal/
+
+## Live evidence (fresh, re-runnable)
+`EVIDENCE.json` was generated 2027-01-01T07:29:48Z directly from Blood's node (`node scripts/evidence.mjs`): live slot 488510329, 4017 nodes. BLOOD mint WATCH 10/100 (all 8 latest transactions failed, proof anchor 488510330), USDC CLEAR 0/100 (anchor 488510200), Wrapped SOL CLEAR 0/100. Each check records per-method timings, proof hashes, anchor block, and transaction signatures. Re-run any time, numbers will move with the chain.
+
 ## Run it
 No build, no dependencies, no wallet, no signing. Read-only.
 
