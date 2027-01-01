@@ -13,6 +13,6 @@
 **Demo:** https://kangaroo97.github.io/bloodproof-terminal/
 **Repo:** https://github.com/kangaroo97/bloodproof-terminal
 **Evidence:** EVIDENCE.json, fresh 2027-01-01, 3 addresses, re-runnable via `node scripts/evidence.mjs`.
-**Video:** demo.mp4 in repo, 75s, real live checks.
+**Video:** demo.mp4 in repo, 75s, real live checks, with voiceover (script in VO-SCRIPT.txt).
 
 **Open questions before submitting:** submission form link, payout rail/currency, Indonesia eligibility confirmation.

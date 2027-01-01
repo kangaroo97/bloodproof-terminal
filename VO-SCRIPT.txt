@@ -1,0 +1,6 @@
+A trade can lie about where it came from. BloodProof checks. A second look for Solana, built on Blood Client, with no normal RPC in the middle.
+Paste any mint or wallet. BloodProof asks Blood Client's own node for an account proof, terminal-spoof marks, and funding ancestry, then gives one verdict with receipts.
+Here is the Blood mint, live. Watch, ten out of one hundred. No masked trades, no spoofing caught, proof anchored to a real slot, and the latest transactions are failing.
+Now USDC, same check. Clear, zero out of one hundred. Same five plain lines, a different answer. BloodProof does not guess. It shows its work.
+The evidence is live and re-runnable, with anchors, hashes, and signatures anyone can check.
+Try it live. Open source, read-only, no wallet, no signing.
