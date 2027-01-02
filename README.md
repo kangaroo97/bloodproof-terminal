@@ -18,7 +18,7 @@ A normal RPC asks you to trust its answer. Blood reads blocks from Solana's netw
 https://kangaroo97.github.io/bloodproof-terminal/
 
 ## Live evidence (fresh, re-runnable)
-`EVIDENCE.json` was generated 2027-01-01T07:29:48Z directly from Blood's node (`node scripts/evidence.mjs`): live slot 488510329, 4017 nodes. BLOOD mint WATCH 10/100 (all 8 latest transactions failed, proof anchor 488510330), USDC CLEAR 0/100 (anchor 488510200), Wrapped SOL CLEAR 0/100. Each check records per-method timings, proof hashes, anchor block, and transaction signatures. Re-run any time, numbers will move with the chain.
+`EVIDENCE.json` was regenerated 2027-01-02T00:52:04Z directly from Blood's node (`node scripts/evidence.mjs`): live slot 488799601, 4005 nodes. BLOOD mint WATCH 10/100 (all 8 latest transactions failed, proof anchor 488799601), USDC CLEAR 0/100 (anchor 488799237), Wrapped SOL CLEAR 0/100 (anchor 488799237). Each check records per-method timings, proof hashes, anchor block, and transaction signatures. Re-run any time, numbers will move with the chain.
 
 ## Run it
 No build, no dependencies, no wallet, no signing. Read-only.
